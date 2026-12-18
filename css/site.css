@@ -607,8 +607,8 @@ a.plist__row:hover .plist__arrow, a.plist__row:focus-visible .plist__arrow { tra
   transform: translate(calc(var(--tx) + var(--mx) * var(--k) * 14px), calc(var(--ty) + var(--my) * var(--k) * 10px)) rotate(calc(var(--rot) + var(--mx) * var(--k) * 1.4deg));
   transition: transform 700ms var(--ease-out), opacity 600ms;
 }
-.pcard--b1 { --tx: -3%; --ty: 2%; --rot: -5deg; }
-.pcard--b2 { --tx: 4%; --ty: -1%; --rot: 6deg; }
+.pcard--b1 { --tx: -5%; --ty: 3%; --rot: -7deg; }
+.pcard--b2 { --tx: 9%; --ty: -3%; --rot: 8deg; }
 .pcard--b3 { --tx: -7%; --ty: 3%; --rot: -12deg; }
 .pcard--top { --rot: 2.5deg; border-radius: 4px; }
 .pcard--top img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; }
@@ -712,7 +712,7 @@ a.plist__row:hover .plist__arrow, a.plist__row:focus-visible .plist__arrow { tra
 @media (max-width: 860px) { .persona2 { grid-template-columns: 1fr; } .persona2__visual { min-height: 320px; } .persona2__cols, .persona2__meters { grid-template-columns: 1fr; } }
 
 /* ---------- Home pile = link to the case-study loop: cursor chip, page exit, return from work ---------- */
-.pcard--b1 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pcard--b1 img, .pcard--b2 img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (hover: hover) { .pile { cursor: none; } }
 .pile-cursor {
   position: fixed; left: 0; top: 0; z-index: 90; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;

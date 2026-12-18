@@ -1,6 +1,6 @@
 /* Home › Deft project card: live key visual (dark panel + two tablets, animated weekly-trend chart).
    Colors/radii follow the Deft "Clinical Calm" tokens (see css/deft.css). */
-.svc__media .dart { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: hidden; container-type: inline-size;
+.dart { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: hidden; container-type: inline-size;
   transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0); will-change: transform;
   background: radial-gradient(70% 80% at 88% 0%, rgba(46, 91, 255, .55), rgba(46, 91, 255, 0) 62%),
               radial-gradient(60% 70% at 0% 100%, rgba(20, 184, 166, .35), rgba(20, 184, 166, 0) 60%),
