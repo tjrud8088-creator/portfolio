@@ -1,0 +1,19 @@
+/* Home › Deft project card: live key visual (dark panel + two tablets, animated weekly-trend chart).
+   Colors/radii follow the Deft "Clinical Calm" tokens (see css/deft.css). */
+.svc__media .dart { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: hidden; container-type: inline-size;
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0); will-change: transform;
+  background: radial-gradient(70% 80% at 88% 0%, rgba(46, 91, 255, .55), rgba(46, 91, 255, 0) 62%),
+              radial-gradient(60% 70% at 0% 100%, rgba(20, 184, 166, .35), rgba(20, 184, 166, 0) 60%),
+              linear-gradient(160deg, #0b1530 0%, #11214a 60%, #1a2f66 100%); }
+.dart__tab { position: absolute; margin: 0; background: #060b1c; border-radius: 3.4cqw; padding: 1.15cqw;
+  box-shadow: inset 0 0 0 .2cqw #2b3a66 !important; filter: drop-shadow(0 2.4cqw 3cqw rgba(2, 6, 23, .55)); }
+.dart__tab--main { left: 17%; top: 12%; width: 76%; }
+.dart__tab--play { left: 4%; bottom: 9%; width: 38%; border-radius: 2.6cqw; padding: .9cqw; }
+.dart__screen { position: relative; aspect-ratio: 1180 / 820; border-radius: 2.4cqw; overflow: hidden; background: #eef1f7; }
+.dart__tab--play .dart__screen { border-radius: 1.8cqw; }
+.dart__screen img, .dart__live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; transform: none; inset: auto; }
+.dart__live { pointer-events: none; font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+@media (max-width: 900px) {
+  .dart__tab--main { left: 26%; top: 10%; width: 68%; }
+  .dart__tab--play { left: 4%; bottom: 10%; width: 34%; }
+}
