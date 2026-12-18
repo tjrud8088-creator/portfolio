@@ -29,6 +29,60 @@
     dots.className = 'dotnav';
     dots.setAttribute('aria-label', 'Section dots');
     document.body.appendChild(dots);
+    /* Left side nav (wide screens): groups, with the current group expanded to its sections */
+    const side = document.createElement('nav');
+    side.className = 'sidenav';
+    side.setAttribute('aria-label', 'Case study navigation');
+    const groups = [];
+    sections.forEach((s) => {
+      const name = s.dataset.group || s.dataset.section;
+      let g = groups.find((x) => x.name === name);
+      if (!g) {
+        const el = document.createElement('div');
+        el.className = 'sidenav__group';
+        const head = document.createElement('a');
+        head.className = 'sidenav__head';
+        head.href = '#' + s.id;
+        head.textContent = name;
+        const sub = document.createElement('div');
+        sub.className = 'sidenav__sub';
+        const inner = document.createElement('div');
+        sub.appendChild(inner);
+        el.append(head, sub);
+        side.appendChild(el);
+        g = { name, el, inner, links: [] };
+        groups.push(g);
+      }
+      const a = document.createElement('a');
+      a.className = 'sidenav__link';
+      a.href = '#' + s.id;
+      a.textContent = s.dataset.section;
+      g.inner.appendChild(a);
+      g.links.push(a);
+    });
+    groups.forEach((g) => { if (g.links.length < 2) g.el.classList.add('is-single'); });
+    document.body.appendChild(side);
+    document.body.classList.add('has-sidenav');
+    const topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'to-top';
+    topBtn.setAttribute('aria-label', 'Back to top');
+    topBtn.textContent = '\u2191';
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+    document.body.appendChild(topBtn);
+    /* Lazy images above the target shift the layout after a jump: load them, then re-align once */
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('.sidenav a, .subnav a, .dotnav a');
+      if (!link) return;
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      document.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+      [500, 1200].forEach((ms) => setTimeout(() => {
+        const want = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const off = target.getBoundingClientRect().top - want;
+        if (Math.abs(off) > 6) window.scrollBy({ top: off, behavior: 'auto' });
+      }, ms));
+    });
     const list = subnav.firstElementChild;
     sections.forEach((s) => {
       const label = s.dataset.section;
@@ -46,12 +100,21 @@
     });
     let current = -1;
     setActive = () => {
-      const line = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) + 49 + 24;
+      const line = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) + subnav.offsetHeight + 24;
       let idx = 0;
       sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
       if (window.innerHeight + window.scrollY >= root.scrollHeight - 4) idx = sections.length - 1;
       if (idx === current) return;
       current = idx;
+      const curId = '#' + sections[idx].id;
+      groups.forEach((g) => {
+        g.el.classList.toggle('is-active', g.links.some((a) => a.getAttribute('href') === curId));
+        g.links.forEach((a) => {
+          const cur = a.getAttribute('href') === curId;
+          a.classList.toggle('is-active', cur);
+          if (cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
       spyLinks.forEach(([tab, dot], i) => {
         tab.classList.toggle('is-active', i === idx);
         dot.classList.toggle('is-active', i === idx);
@@ -73,16 +136,23 @@
       if (progress) progress.style.transform = `scaleX(${ratio})`;
       if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
       root.classList.toggle('past-hero', window.scrollY > 240);
+      revealPassed();
       setActive();
       ticking = false;
     });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
-  onScroll();
 
   /* Reveal on scroll */
   const items = document.querySelectorAll('[data-reveal]');
+  const pending = new Set(items);
+  /* Anything scrolled past (e.g. by a nav jump) is shown, so it never stays hidden */
+  function revealPassed() {
+    pending.forEach((el) => {
+      if (el.getBoundingClientRect().bottom < 0) { el.classList.add('is-visible'); pending.delete(el); }
+    });
+  }
   if (reduceMotion || !('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -90,11 +160,14 @@
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
+        pending.delete(entry.target);
         io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach((el) => io.observe(el));
   }
+
+  onScroll();
 
   /* Home card fan: cards rise into the fan once, then follow the mouse a little (depth per card) */
   const pile = document.querySelector('[data-pile]');

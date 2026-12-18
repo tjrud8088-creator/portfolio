@@ -217,3 +217,6 @@
 .cs2-dot--blocked { background: #d93636; } .cs2-dot--slowed { background: #d9a400; } .cs2-dot--fix { background: #2f6feb; } .cs2-dot--keep { background: #2e9e5b; }
 .cs2-crop { aspect-ratio: 1440 / 1113; overflow: hidden; }
 .cs2-crop img { width: 100%; height: auto; display: block; margin-top: -17.36%; }
+
+.cs2-list { margin: 0; padding-left: 1.25em; list-style: disc; display: flex; flex-direction: column; gap: .375rem; }
+.cs2-list li { padding-left: .25em; }
