@@ -60,7 +60,9 @@
           inner.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
         });
         const slot = reelRoot.querySelector('.reel__slot');
-        const w = lerp(26, 44, inOut(clamp(p / 0.45)));
+        /* narrow screens (matches the 900px CSS breakpoint): start at 62vw and grow to 88vw so the video stays legible */
+        const narrow = window.matchMedia('(max-width: 900px)').matches;
+        const w = narrow ? lerp(62, 88, inOut(clamp(p / 0.45))) : lerp(26, 44, inOut(clamp(p / 0.45)));
         slot.style.setProperty('--slot-w', w.toFixed(2) + 'vw');
       }
     });
