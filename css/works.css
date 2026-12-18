@@ -59,6 +59,7 @@
 .svc__link { display: inline-flex; gap: 8px; width: max-content; font-weight: 600; background: #000; color: #fff; padding: 12px 20px; border-radius: 999px; margin-top: 4px; }
 .svc__link:hover { background: #222; }
 .svc__media { display: block; position: relative; overflow: hidden; aspect-ratio: 4 / 3; width: min(100%, calc(48vh * 4 / 3)); justify-self: end; background: #f4f4f4; border-radius: 16px; clip-path: inset(0 0 calc((1 - var(--c, 0)) * 45%) 0 round 16px); transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; will-change: transform; }
+.svc__media--empty { background: #e6e6e6; }
 .svc__media img { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; display: block; transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0); will-change: transform; }
 .svc__foot { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(20px, 5vh, 44px); display: flex; align-items: center; gap: 20px; font-size: .8125rem; color: #8a8a8a; }
 .svc__count { margin: 0; font-weight: 300; }
