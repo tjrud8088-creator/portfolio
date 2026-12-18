@@ -203,3 +203,22 @@
   scenes.forEach((s) => { s.cur = prog(s.root, s.stage); s.render(s.cur); });
   requestAnimationFrame(loop);
 })();
+
+/* Top-tab "Case Studies" (#work): jump straight to the card section.
+   Page-level smooth scrolling would drag the user through every section in between, so scroll instantly. */
+(() => {
+  document.querySelectorAll('a[href="#work"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const t = document.getElementById('work');
+      if (!t) return;
+      e.preventDefault();
+      const root = document.documentElement, prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, t.getBoundingClientRect().top + window.scrollY);
+      root.style.scrollBehavior = prev;
+      history.replaceState(null, '', '#work');
+      const menu = document.querySelector('.menu-btn[aria-expanded="true"]');
+      if (menu) menu.click();
+    });
+  });
+})();
