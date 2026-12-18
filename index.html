@@ -75,24 +75,18 @@
       </div>
     </section>
 
-    <!-- Selected work: Möbius "Our Services" pattern. Left title stays; the three projects roll up on the right. -->
+    <!-- Selected work: scroll-driven stack. The current project opens into a card, the others fold into rows. -->
     <section class="svc" id="work" data-svc style="--n:3" aria-labelledby="work-label">
       <div class="svc__stage">
-        <div class="svc__left">
-          <h2 class="svc__label" id="work-label">Selected work</h2>
-          <div class="svc__foot">
-            <p class="svc__count"><b data-svc-no>01</b> / 03</p>
-            <span class="svc__line" aria-hidden="true"><i data-svc-line></i></span>
-            <a class="svc__all" href="work.html">All case studies <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div class="svc__right">
+        <h2 class="svc__label" id="work-label">Selected work</h2>
+        <div class="svc__stack">
           <article class="svc__item" data-svc-i="0" aria-label="Case study 01: Deft">
-            <header class="svc__head"><span class="svc__idx">01 /</span><h3>Deft</h3></header>
-            <div class="svc__cols">
+            <button class="svc__row" type="button" data-svc-go="0" aria-label="Show Deft"><span class="svc__rn">01</span><span class="svc__rt">Deft</span><span class="svc__ra" aria-hidden="true">→</span></button>
+            <div class="svc__card">
               <div class="svc__text">
+                <p class="svc__top"><span class="svc__no">01</span><span class="svc__pill">Tablet app · Stroke rehab</span></p>
+                <h3 class="svc__title">Deft</h3>
                 <p class="svc__desc">Real-time pottery biofeedback that helps stroke survivors rehab fine motor skills safely at home.</p>
-                <dl class="svc__facts"><div><dt>Role</dt><dd>Lead UX/UI Designer · Solo</dd></div><div><dt>Platform</dt><dd>Tablet · Interactive concept</dd></div><div><dt>Timeline</dt><dd>Aug–Nov 2026</dd></div></dl>
                 <ul class="chips"><li class="chip t-chip">Fine motor rehab</li><li class="chip t-chip">Biofeedback</li><li class="chip t-chip">Usability testing</li></ul>
                 <a class="svc__link" href="case-study.html">View case study <span aria-hidden="true">→</span></a>
               </div>
@@ -100,29 +94,34 @@
             </div>
           </article>
           <article class="svc__item" data-svc-i="1" aria-label="Case study 02: X Premium Redesign">
-            <header class="svc__head"><span class="svc__idx">02 /</span><h3>X Premium Redesign</h3></header>
-            <div class="svc__cols">
+            <button class="svc__row" type="button" data-svc-go="1" aria-label="Show X Premium Redesign"><span class="svc__rn">02</span><span class="svc__rt">X Premium Redesign</span><span class="svc__ra" aria-hidden="true">→</span></button>
+            <div class="svc__card">
               <div class="svc__text">
+                <p class="svc__top"><span class="svc__no">02</span><span class="svc__pill">Mobile app · Subscription UX</span></p>
+                <h3 class="svc__title">X Premium Redesign</h3>
                 <p class="svc__desc">Exploring how X’s mobile experience could make Premium more relevant to people who primarily browse rather than post.</p>
-                <dl class="svc__facts"><div><dt>Type</dt><dd>Independent Mobile App Redesign</dd></div><div><dt>Duration</dt><dd>8 Weeks</dd></div><div><dt>Status</dt><dd>Iterating Based on User Testing Findings</dd></div></dl>
                 <ul class="chips"><li class="chip t-chip">User Research</li><li class="chip t-chip">UX/UI Design</li><li class="chip t-chip">Prototyping</li><li class="chip t-chip">Usability Testing</li></ul>
                 <a class="svc__link" href="case-study-2.html">View case study <span aria-hidden="true">→</span></a>
               </div>
-              <a class="svc__media" href="case-study-2.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/case-02.jpg" alt="X Premium Redesign key image" loading="lazy"></a>
+              <a class="svc__media" href="case-study-2.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/hero-xpremium.jpg" alt="X Premium Redesign: search support and bookmark move screens in phone mockups"></a>
             </div>
           </article>
           <article class="svc__item" data-svc-i="2" aria-label="Case study 03: Side Project">
-            <header class="svc__head"><span class="svc__idx">03 /</span><h3>Side Project</h3></header>
-            <div class="svc__cols">
+            <button class="svc__row" type="button" data-svc-go="2" aria-label="Show Side Project"><span class="svc__rn">03</span><span class="svc__rt">Side Project</span><span class="svc__ra" aria-hidden="true">→</span></button>
+            <div class="svc__card">
               <div class="svc__text">
-                
-                
-                
+                <p class="svc__top"><span class="svc__no">03</span></p>
+                <h3 class="svc__title">Side Project</h3>
                 <a class="svc__link" href="case-study-3.html">View case study <span aria-hidden="true">→</span></a>
               </div>
               <a class="svc__media" href="case-study-3.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/case-03.jpg" alt="Side Project key image" loading="lazy"></a>
             </div>
           </article>
+        </div>
+        <div class="svc__foot">
+          <p class="svc__count"><b data-svc-no>01</b> / 03</p>
+          <span class="svc__line" aria-hidden="true"><i data-svc-line></i></span>
+          <a class="svc__all" href="work.html">All case studies <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>

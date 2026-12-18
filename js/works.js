@@ -75,21 +75,47 @@
     const no = svcRoot.querySelector('[data-svc-no]');
     const line = svcRoot.querySelector('.svc__line');
     const N = items.length;
+    const ROW = () => items[0].querySelector('.svc__row').offsetHeight;
+    const cards = items.map((el) => el.querySelector('.svc__card'));
+    let ch = cards.map((c) => c.offsetHeight);
+    let rowH = ROW();
+    const measure = () => { ch = cards.map((c) => c.offsetHeight); rowH = ROW(); };
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(measure); cards.forEach((c) => ro.observe(c)); }
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
     let lastNo = -1;
+    /* a row click scrolls to the point where that project is open */
+    svcRoot.querySelectorAll('[data-svc-go]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = +btn.dataset.svcGo;
+        const span = svcRoot.offsetHeight - stage.offsetHeight;
+        const top = svcRoot.getBoundingClientRect().top + window.scrollY + (i / (N - 1)) * 0.9 * span + 2;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
     scenes.push({
       root: svcRoot, stage, cur: 0,
       render(p) {
-        const x = clamp(p / 0.9) * (N - 1);
+        if (reduce) return;
+        const t = clamp(p / 0.9) * (N - 1);
+        const i0 = Math.min(N - 2, Math.floor(t));
+        const f = t - i0;
+        /* hold on each project, then move to the next in the middle part of the segment */
+        const x = i0 + smooth(clamp((f - 0.28) / 0.44));
         items.forEach((el, i) => {
-          const off = i - x;
-          /* rolls up and fades out above, waits dimmed below, rises into place */
-          const y = off * 64;
-          let o = off < 0 ? 1 + off * 1.15 : off < 1 ? 1 - off * 0.55 : 0;
-          if (off > 1) o = clamp(1 - (off - 1) * 2) * 0.45;
-          o = clamp(o);
-          el.style.transform = `translate3d(0,${y.toFixed(2)}vh,0)`;
-          el.style.opacity = o.toFixed(3);
-          el.classList.toggle('is-on', Math.abs(off) < 0.5);
+          const open = clamp(1 - Math.abs(i - x));
+          const h = lerp(rowH, ch[i] || rowH, open);
+          el.style.setProperty('--h', h.toFixed(1) + 'px');
+          el.style.setProperty('--co', clamp(open * 2.4).toFixed(3));
+          el.style.setProperty('--ro', clamp(1 - open * 2.4).toFixed(3));
+          el.style.setProperty('--c', clamp((open - 0.45) / 0.5).toFixed(3));
+          const on = open > 0.5;
+          if (el._on !== on) {
+            el._on = on;
+            el.classList.toggle('is-on', on);
+            el.querySelector('.svc__card').toggleAttribute('inert', !on);
+            el.querySelector('.svc__row').toggleAttribute('inert', on);
+          }
         });
         const idx = clamp(Math.round(x), 0, N - 1);
         if (idx !== lastNo) { lastNo = idx; no.textContent = String(idx + 1).padStart(2, '0'); }
