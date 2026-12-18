@@ -193,6 +193,7 @@
       let going = false;
       pile.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || going) return;
+        if ((pile.getAttribute("href") || "").startsWith("#")) return; /* in-page jump: handled by works.js, no page-exit animation */
         e.preventDefault();
         going = true;
         document.body.classList.add('is-leaving');
