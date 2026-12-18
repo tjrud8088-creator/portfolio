@@ -7,15 +7,14 @@
   <meta name="description" content="This independent project explores how X’s mobile experience could make Premium more relevant to people who primarily browse rather than post.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/ver7.css">
   <link rel="stylesheet" href="css/mono.css">
-  <link rel="stylesheet" href="css/xprem.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="xprem">
+<body>
   <a class="skip-link t-label" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"></div>
 
@@ -27,7 +26,7 @@
       <div class="nav__links" id="nav-links">
         <a class="nav__link t-nav" href="index.html">Home</a>
         <a class="nav__link t-nav" href="about.html">About</a>
-        <a class="nav__link t-nav" href="work.html" aria-current="page">Case Studies</a>
+        <a class="nav__link t-nav" href="index.html#work" aria-current="page">Case Studies</a>
         <a class="nav__link t-nav" href="index.html#contact">Contact</a>
       </div>
     </nav>
@@ -109,7 +108,7 @@
       <p class="v7-note" data-reveal>Source: X Help Center · Premium feature audit. Activity-based grouping by the designer; availability varies by tier.</p>
       <p class="v7-sublead" data-reveal>02 / The user — Why aren’t people subscribing?</p>
       <p class="v7-body" data-reveal><strong>27 of 39</strong> non-subscribers selected a lack of need or value as their main reason. Q3 · Non-subscribers · n = 39 · Single choice.</p>
-      <div class="cs2-tablewrap" data-reveal style="max-width:760px"><table class="cs2-table" style="min-width:0">
+      <div class="cs2-tablewrap" data-reveal><table class="cs2-table" style="min-width:0;max-width:760px">
         <thead><tr><th scope="col">Main reason for not subscribing</th><th scope="col">Respondents</th></tr></thead>
         <tbody>
           <tr><td>Mainly browse; no need for paid features</td><td>14 (35.9%)</td></tr>
@@ -148,7 +147,7 @@
       <div class="v7-in">
       <div class="v7-head" data-reveal><p class="v7-eyebrow">05 · DISCOVER — NON-SUBSCRIBER PERSPECTIVE</p><h2 class="v7-title" id="non-subscribers-t">Usefulness and price both shaped subscription consideration</h2></div>
       <p class="v7-lead" data-reveal>Q3 describes the main reason for not subscribing. Q4 explores conditions that might change consideration.</p>
-      <div class="cs2-tablewrap" data-reveal style="max-width:760px"><table class="cs2-table" style="min-width:0">
+      <div class="cs2-tablewrap" data-reveal><table class="cs2-table" style="min-width:0;max-width:760px">
         <caption class="v7-cap" style="text-align:left;padding-bottom:8px">Q4 · n = 39 · Multiple choice</caption>
         <thead><tr><th scope="col">What might change consideration</th><th scope="col">Respondents</th></tr></thead>
         <tbody>
@@ -281,28 +280,7 @@
       <div class="v7-in">
       <div class="v7-head" data-reveal><p class="v7-eyebrow">DESIGN SYSTEM APPLIED</p><h2 class="v7-title" id="design-system-t">One X mobile system kept every revision consistent</h2></div>
       <p class="v7-lead" data-reveal>The prototype reuses a reverse-engineered, unofficial X mobile library ([DS] X Mobile). New parts were added only where the library had no match, built from the same tokens. Values marked “estimate” in the token file were read by eye.</p>
-      <figure class="xds" data-reveal aria-label="X Mobile design system as applied in the prototype">
-        <div class="xds__row">
-          <div class="xds__box"><p class="xds__k">Color · semantic tokens</p>
-            <ul class="xds__sw"><li><span class="xds__chipc" style="--c:#1D9BF0"></span><b>brand/default</b><code>#1D9BF0</code><span>Links, selected tab, active bookmark</span></li><li><span class="xds__chipc" style="--c:#1670B6"></span><b>text/link</b><code>#1670B6</code><span>Link text on light surfaces</span></li><li><span class="xds__chipc" style="--c:#0F1419"></span><b>action/primary</b><code>#0F1419</code><span>The one primary action per screen</span></li><li><span class="xds__chipc" style="--c:#536471"></span><b>text/secondary</b><code>#536471</code><span>Meta, captions, supporting text</span></li><li><span class="xds__chipc" style="--c:#EFF3F4"></span><b>bg/secondary</b><code>#EFF3F4</code><span>Inputs, skeletons, avatar fallback</span></li><li><span class="xds__chipc" style="--c:#CFD9DE"></span><b>border/outline</b><code>#CFD9DE</code><span>Outline buttons, chips</span></li><li><span class="xds__chipc" style="--c:#00BA7C"></span><b>state/repost</b><code>#00BA7C</code><span>Repost (paired with a filled icon)</span></li><li><span class="xds__chipc" style="--c:#F91880"></span><b>state/like</b><code>#F91880</code><span>Like (paired with a filled icon)</span></li></ul></div>
-          <div class="xds__box"><p class="xds__k">Type · radius · space</p>
-            <div class="xds__type"><span class="xds__aa" aria-hidden="true">Aa 가</span><p><b>Inter + Noto Sans KR</b></p><p class="xds__note">XM/Headline · Body · Caption · Button · Label/Tab</p></div>
-            <div class="xds__scale" role="img" aria-label="Radius scale: 8, 12, 16, 24 and full"><span class="xds__r" style="border-radius:8px">8</span><span class="xds__r" style="border-radius:12px">12</span><span class="xds__r" style="border-radius:16px">16</span><span class="xds__r" style="border-radius:24px">24</span><span class="xds__r" style="border-radius:9999px">full</span></div>
-            <div class="xds__spc" role="img" aria-label="Space scale: 4, 8, 12, 16, 24, 32, 48"><i style="--s:4px"></i><i style="--s:8px"></i><i style="--s:12px"></i><i style="--s:16px"></i><i style="--s:24px"></i><i style="--s:32px"></i><i style="--s:48px"></i></div>
-            <p class="xds__note">Touch target 44 px minimum · Button 48 / 44 / 36</p></div>
-        </div>
-        <div class="xds__row">
-          <div class="xds__box"><p class="xds__k">Reused from the library</p>
-            <div class="xds__demo"><span class="xds-btn xds-btn--primary">Primary · Large</span><span class="xds-btn xds-btn--outline">Outline · Medium</span><span class="xds-btn xds-btn--brand">Brand · Small</span></div>
-            <div class="xds__demo"><span class="xds-toast">✓ Saved to bookmarks</span></div>
-            <ul class="xds__list"><li>Post Card</li><li>Post Action</li><li>Top Bar</li><li>Tab Bar</li><li>Top Tabs</li><li>Bottom Sheet</li><li>Scrim</li><li>Toast</li><li>Skeleton</li><li>Button</li></ul></div>
-          <div class="xds__box"><p class="xds__k">Added for this revamp</p>
-            <div class="xds-sheet"><h4>Premium benefits · research example</h4><p>Pricing shows “checking”, never an invented number.</p><span class="xds-btn xds-btn--primary">Review this offer</span></div>
-            <div class="xds__demo"><span class="xds-tag">Grok</span><span class="xds-chip">Author</span><span class="xds-chip">Date</span><span class="xds-chip">Media</span></div>
-            <ul class="xds__list xds__list--new"><li>Search Input</li><li>Chip</li><li>Assist Card</li><li>State Block</li><li>Header (back + title)</li><li>Text Field</li><li>Tag</li></ul></div>
-        </div>
-        <figcaption class="v7-cap">Built only from the same tokens; the back arrow was derived from the 24×24, 2 px rounded icon spec because the library has none. Source: [DS] X Mobile token file (unofficial).</figcaption>
-      </figure></div>
+      <figure class="v7-fig cs2-crop" data-reveal><img src="img/v2/design-system.png" alt="Design system summary: color tokens, type, spacing and radius, reused library components and components added for this revamp" loading="lazy"></figure></div>
     </section>
 
     <section class="v7-sec v7-bg-mist" id="testing" data-group="Test &amp; iterate" data-section="Usability testing" aria-labelledby="testing-t">
