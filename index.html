@@ -66,7 +66,12 @@
           <div class="reel__row reel__row--main" data-row="1"><div><span>Seogyeong Jang</span><span>Seogyeong Jang</span><span>Seogyeong Jang</span><span>Seogyeong Jang</span><span>Seogyeong Jang</span><span>Seogyeong Jang</span><span>Seogyeong Jang</span><span>Seogyeong Jang</span></div></div>
           <div class="reel__row reel__row--echo" data-row="-1"><div><span>Product Designer</span><span>Product Designer</span><span>Product Designer</span><span>Product Designer</span><span>Product Designer</span><span>Product Designer</span><span>Product Designer</span><span>Product Designer</span></div></div>
         </div>
-        <div class="reel__slot" data-cursor="play" data-slot="video"></div>
+        <div class="reel__slot" data-cursor="play" data-slot="video">
+          <video class="reel__video" muted loop playsinline preload="metadata" poster="img/deft-hero-poster.jpg" aria-label="Deft: 손가락 3개로 점토를 반죽하고 물레에 올리는 인터랙션 데모">
+            <source src="video/deft-hero.webm" type="video/webm">
+            <source src="video/deft-hero.mp4" type="video/mp4">
+          </video>
+        </div>
       </div>
     </section>
 
@@ -91,7 +96,7 @@
                 <ul class="chips"><li class="chip t-chip">Fine motor rehab</li><li class="chip t-chip">Biofeedback</li><li class="chip t-chip">Usability testing</li></ul>
                 <a class="svc__link" href="case-study.html">View case study <span aria-hidden="true">→</span></a>
               </div>
-              <a class="svc__media" href="case-study.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/hero-deft.jpg" alt="Deft tablet app: clay and wheel training screens in a tablet mockup"></a>
+              <a class="svc__media" href="case-study.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/hero-project.jpg" alt="Deft key image" ></a>
             </div>
           </article>
           <article class="svc__item" data-svc-i="1" aria-label="Case study 02: X Premium Redesign">
@@ -103,7 +108,7 @@
                 <ul class="chips"><li class="chip t-chip">User Research</li><li class="chip t-chip">UX/UI Design</li><li class="chip t-chip">Prototyping</li><li class="chip t-chip">Usability Testing</li></ul>
                 <a class="svc__link" href="case-study-2.html">View case study <span aria-hidden="true">→</span></a>
               </div>
-              <a class="svc__media" href="case-study-2.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/hero-xpremium.jpg" alt="X Premium Redesign: search support and bookmark move screens in phone mockups" loading="lazy"></a>
+              <a class="svc__media" href="case-study-2.html" data-cursor="view" data-tilt tabindex="-1" aria-hidden="true"><img src="img/case-02.jpg" alt="X Premium Redesign key image" loading="lazy"></a>
             </div>
           </article>
           <article class="svc__item" data-svc-i="2" aria-label="Case study 03: Side Project">
@@ -171,6 +176,7 @@
     </div>
   </footer>
   <script src="js/main.js" defer></script>
+  <script src="js/reel-video.js" defer></script>
   <script src="js/works.js" defer></script>
 </body>
 </html>
