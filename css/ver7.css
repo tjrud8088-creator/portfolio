@@ -198,3 +198,22 @@
 .cs2-band__obs p { margin: 0; font-size: 1.125rem; line-height: 1.5; }
 .cs2-band__cap { margin: 0; font-size: .875rem; color: #888; }
 @media (max-width: 900px) { .cs2-ov, .cs2-pair, .cs2-band__obs { grid-template-columns: minmax(0, 1fr); } .cs2-band__in { padding-top: 64px; } }
+
+/* case study 02 · additions (phone strips, table) */
+.cs2-phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.cs2-phones--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 960px; }
+.cs2-phones--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cs2-phones figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.cs2-phones img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--v7-line); background: #fff; }
+.cs2-phones figcaption { font-size: .8125rem; line-height: 1.4; color: var(--v7-muted); }
+.cs2-phones__lab { display: block; font-weight: 700; color: var(--v7-accent); margin-bottom: 2px; }
+@media (max-width: 720px) { .cs2-phones--4, .cs2-phones--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs2-tablewrap { overflow-x: auto; }
+.cs2-table { width: 100%; border-collapse: collapse; font-size: .9375rem; color: var(--v7-body); min-width: 640px; }
+.cs2-table th { text-align: left; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #5c6e63; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--v7-line); }
+.cs2-table td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--v7-line); vertical-align: top; }
+.cs2-table td:nth-child(2) { font-weight: 600; color: var(--v7-ink); }
+.cs2-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; background: #888; }
+.cs2-dot--blocked { background: #d93636; } .cs2-dot--slowed { background: #d9a400; } .cs2-dot--fix { background: #2f6feb; } .cs2-dot--keep { background: #2e9e5b; }
+.cs2-crop { aspect-ratio: 1440 / 1113; overflow: hidden; }
+.cs2-crop img { width: 100%; height: auto; display: block; margin-top: -17.36%; }
